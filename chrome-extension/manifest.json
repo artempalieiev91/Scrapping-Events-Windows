@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "MapYourShow Exhibitor Scraper",
+  "version": "1.0.0",
+  "description": "Scrapes exhibitor company names and websites from MapYourShow event platforms",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.mapyourshow.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MapYourShow Scraper",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.mapyourshow.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["*://*.mapyourshow.com/*"]
+    }
+  ]
+}

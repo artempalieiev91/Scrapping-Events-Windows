@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exhibitor Scraper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">📋</div>
+    <div class="title-block">
+      <h1>Exhibitor Scraper</h1>
+      <p class="subtitle">MapYourShow &amp; universal</p>
+    </div>
+  </div>
+
+  <!-- wrong page warning -->
+  <div id="page-check" class="alert alert-warn hidden">
+    ⚠️ Please open an exhibitor / floor-plan page, then click the extension icon.
+  </div>
+
+  <div id="main-panel">
+
+    <!-- strategy badge -->
+    <div id="strategy-row" class="strategy-row hidden">
+      <span id="strategy-icon">🔵</span>
+      <span id="strategy-label">Detecting…</span>
+    </div>
+
+    <!-- status -->
+    <div class="status-box">
+      <div class="status-label">Status</div>
+      <div id="status-text" class="status-value">Initialising…</div>
+    </div>
+
+    <!-- counter -->
+    <div class="counter-row">
+      <div class="counter-card">
+        <div id="count-num" class="counter-num">0</div>
+        <div class="counter-label">Exhibitors found</div>
+      </div>
+    </div>
+
+    <!-- tip -->
+    <div class="tip" id="tip-block">
+      💡 Open the exhibitor listing page, then click <strong>Auto-paginate</strong>.
+    </div>
+
+    <!-- buttons -->
+    <div class="actions">
+      <button id="btn-auto"    class="btn btn-accent"    title="Auto-detect pagination type and collect all pages">▶ Auto-paginate</button>
+      <button id="btn-refresh" class="btn btn-secondary" title="Scan current page DOM for cards">🔄 Scan DOM</button>
+    </div>
+    <div class="actions mt4">
+      <button id="btn-export" class="btn btn-primary" disabled>⬇️ Export CSV</button>
+    </div>
+
+    <!-- preview -->
+    <div id="preview-section" class="hidden">
+      <div class="preview-header">
+        <span>Preview (first 10)</span>
+        <span id="preview-count"></span>
+      </div>
+      <div id="preview-table-wrap">
+        <table id="preview-table">
+          <thead>
+            <tr><th>Company Name</th><th>Website</th><th>Booth</th></tr>
+          </thead>
+          <tbody id="preview-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">v1.1 · Universal Exhibitor Scraper</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
